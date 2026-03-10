@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Dudu</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:#ffe6e6;
+overflow:hidden;
+}
+
+/* hearts rain */
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(110vh);}
+}
+
+.page{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+.cat{
+width:150px;
+margin:10px;
+border-radius:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+
+<img class="cat" src="https://cdn2.thecatapi.com/images/MTY3ODIyMQ.jpg">
+<img class="cat" src="https://cdn2.thecatapi.com/images/MTY3ODIyNw.jpg">
+<img class="cat" src="https://cdn2.thecatapi.com/images/MTY3ODIyOQ.jpg">
+
+<h1>🐱 Sorry Dudu Maf Kar Do 🥺❤️</h1>
+
+<button onclick="nextPage(2)">Next Page ➜</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<h2>
+🥺 Sorry Dudu ❤️<br><br>
+Mere ko pata hai aap ko hurt hua hai 😔<br>
+Aap mere ko maf kar do na please 🙏<br>
+Agli bar se aisa kuch nahi hoga ❤️<br>
+Na he mai aisa kabhi bolu ga 💞<br>
+Sachi mai promise ✨<br><br>
+Sorry 💔
+</h2>
+
+<button onclick="nextPage(3)">Agar Maf Kar Diya To Click Karo ❤️</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+<h1>
+Thank You Mera Baccha ❤️<br><br>
+Aap bhaut ache ho 🥰<br>
+Bhaut pyare ho 💖<br>
+Akdam Heroyin ho aap tho 💃<br>
+Janeman ♥️
+</h1>
+
+</div>
+
+<script>
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+}
+
+/* heart rain */
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
